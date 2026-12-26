@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --ugem-green-dark: #0d4a2e;
+    --ugem-green-mid: #1f7a4c;
+    --ugem-emerald: #10b981;
+    --ugem-emerald-soft: rgba(16, 185, 129, 0.12);
+    --ugem-gold: #c9971c;
+    --ugem-yellow: #eab308;
+    --ugem-gold-soft: rgba(234, 179, 8, 0.14);
+    --ugem-cream: #f4f7f5;
+    --ugem-surface: #ffffff;
+    --ugem-surface-muted: #edf2ef;
+    --ugem-border: #d8e2dc;
+    --ugem-ink: #0f2118;
+    --ugem-ink-muted: #42594d;
+
+    /* Static Frosted Glass Tokens (Light Mode) */
+    --ugem-glass-bg: rgba(255, 255, 255, 0.78);
+    --ugem-glass-bg-strong: rgba(255, 255, 255, 0.88);
+    --ugem-glass-bg-subtle: rgba(248, 251, 249, 0.74);
+    --ugem-glass-border: rgba(13, 74, 46, 0.11);
+    --ugem-glass-hairline: rgba(13, 74, 46, 0.11);
+    --ugem-glass-shadow: 0 4px 16px -4px rgba(15, 33, 24, 0.06);
+    --ugem-glass-fallback-bg: #f7faf8;
+  }
+
+  .dark {
+    --ugem-green-dark: #16653e;
+    --ugem-green-mid: #28995f;
+    --ugem-emerald: #34d399;
+    --ugem-emerald-soft: rgba(52, 211, 153, 0.12);
+    --ugem-gold: #e0b034;
+    --ugem-yellow: #facc15;
+    --ugem-gold-soft: rgba(250, 204, 21, 0.14);
+    --ugem-cream: #0a1410;
+    --ugem-surface: #101f18;
+    --ugem-surface-muted: #15261e;
+    --ugem-border: #21372c;
+    --ugem-ink: #ecf5ef;
+    --ugem-ink-muted: #9eb6a8;
+
+    /* Static Frosted Glass Tokens (Dark Mode) */
+    --ugem-glass-bg: rgba(16, 30, 23, 0.78);
+    --ugem-glass-bg-strong: rgba(14, 26, 20, 0.88);
+    --ugem-glass-bg-subtle: rgba(20, 38, 29, 0.72);
+    --ugem-glass-border: rgba(255, 255, 255, 0.1);
+    --ugem-glass-hairline: rgba(255, 255, 255, 0.09);
+    --ugem-glass-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.3);
+    --ugem-glass-fallback-bg: #101f18;
+  }
+
+  html {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+    background-color: var(--ugem-cream);
+    color: var(--ugem-ink);
+  }
+
+  body {
+    background-color: var(--ugem-cream);
+    color: var(--ugem-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ================================================================
+   U.G.E.M Static Frosted Glass Design System (Zero Motion / Light GPU)
+   ================================================================ */
+
+.ugem-canvas-bg {
+  background-color: var(--ugem-cream);
+  background-image:
+    linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(244, 247, 245, 0) 48%, rgba(234, 179, 8, 0.05) 100%);
+}
+
+.dark .ugem-canvas-bg {
+  background-color: var(--ugem-cream);
+  background-image:
+    linear-gradient(135deg, rgba(16, 185, 129, 0.09) 0%, rgba(10, 20, 16, 0) 52%, rgba(250, 204, 21, 0.05) 100%);
+}
+
+/* Primary frosted glass container: light static blur + crisp border + subtle shadow */
+.ugem-glass-panel,
+.ugem-glass-panel-interactive {
+  background-color: var(--ugem-glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--ugem-glass-hairline);
+  box-shadow: var(--ugem-glass-shadow);
+}
+
+/* Nested subtle surface: translucent without extra stacked backdrop-filter for low GPU/RAM usage */
+.ugem-glass-surface {
+  background-color: var(--ugem-glass-bg-subtle);
+  border: 1px solid var(--ugem-glass-hairline);
+}
+
+/* Fixed navigation / header / footer bar */
+.ugem-glass-bar {
+  background-color: var(--ugem-glass-bg-strong);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: var(--ugem-glass-hairline);
+  box-shadow: var(--ugem-glass-shadow);
+}
+
+/* Static translucent input */
+.ugem-glass-input {
+  background-color: var(--ugem-glass-bg-subtle);
+  border: 1px solid var(--ugem-glass-hairline);
+  color: var(--ugem-ink);
+}
+
+.ugem-glass-input:focus {
+  outline: none;
+  border-color: var(--ugem-green-dark);
+  box-shadow: 0 0 0 2px var(--ugem-emerald-soft);
+}
+
+.dark .ugem-glass-input:focus {
+  border-color: var(--ugem-emerald);
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ugem-glass-panel,
+  .ugem-glass-panel-interactive,
+  .ugem-glass-bar {
+    background-color: var(--ugem-glass-fallback-bg);
+  }
+  .ugem-glass-surface,
+  .ugem-glass-input {
+    background-color: var(--ugem-surface-muted);
+  }
+}
+
+/* Static placeholder block (no shimmer animation) */
+.ugem-glass-skeleton {
+  background-color: var(--ugem-surface-muted);
+  border: 1px solid var(--ugem-glass-hairline);
+}
+
+/* Android / mobile light blur cap */
+@media (max-width: 640px) {
+  .ugem-glass-panel,
+  .ugem-glass-panel-interactive,
+  .ugem-glass-bar {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+/* Safe area bottom padding for mobile dock */
+.pb-safe-dock {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Enforce zero CSS motion/animation globally */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
